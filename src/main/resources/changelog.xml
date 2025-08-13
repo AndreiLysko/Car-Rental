@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+                            http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.4.xsd">
+
+    <!-- Car table -->
+    <changeSet id="1" author="lysko">
+        <createTable tableName="cars">
+            <column name="id" type="int">
+                <constraints primaryKey="true"/>
+            </column>
+            <column name="type" type="varchar(32)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="status" type="varchar(32)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="base_price" type="money">
+                <constraints nullable="false"/>
+            </column>
+            <column name="plate_number" type="varchar(32)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="notes" type="text"/>
+        </createTable>
+
+        <createIndex tableName="car" indexName="idx_type_status">
+            <column name="type"/>
+            <column name="status"/>
+        </createIndex>
+    </changeSet>
+
+    <!-- Reservation table -->
+    <changeSet id="2" author="mvp">
+        <createTable tableName="reservations">
+            <column name="id" type="bigint">
+                <constraints primaryKey="true"/>
+            </column>
+            <column name="status" type="varchar(32)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="car_id" type="int">
+                <constraints nullable="false" foreignKeyName="fk_reservation_car"
+                             referencedTableName="cars" referencedColumnNames="id"/>
+            </column>
+            <column name="customer_name" type="text">
+                <constraints nullable="false"/>
+            </column>
+            <column name="start_time" type="timestamp">
+                <constraints nullable="false"/>
+            </column>
+            <column name="end_time" type="timestamp">
+                <constraints nullable="false"/>
+            </column>
+            <column name="additional_details" type="text"/>
+        </createTable>
+
+        <createIndex tableName="reservation" indexName="idx_reservation_car_dates">
+            <column name="start_ts"/>
+            <column name="end_ts"/>
+        </createIndex>
+    </changeSet>
+</databaseChangeLog>
